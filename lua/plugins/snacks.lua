@@ -1,4 +1,5 @@
 return {
+	-- TODO: move colorschemes to somewhere else
 	{ "RRethy/base16-nvim" },
 	{
 		"folke/snacks.nvim",
@@ -9,7 +10,9 @@ return {
 			bigfile = { enabled = true },
 			indent = { enabled = true },
 			input = { enabled = true },
-			image = { enabled = true },
+			image = { enabled = true, doc = {
+				inline = false,
+			} },
 			terminal = { enabled = true },
 			lazygit = { enabled = true },
 			notifier = {
@@ -18,7 +21,7 @@ return {
 			},
 			picker = {
 				enabled = true,
-				layout = { preset = "telescope" },
+				layout = { preset = "dropdown" },
 				sources = {
 					colorschemes = {
 						confirm = function(picker, item)
@@ -26,6 +29,9 @@ return {
 							source.confirm(picker, item)
 							save_colorscheme(item.text)
 						end,
+					},
+					explorer = {
+						layout = { layout = { position = "right" } },
 					},
 				},
 			},
@@ -41,7 +47,9 @@ return {
 			},
 
 			dashboard = { enabled = false },
-			explorer = { enabled = false },
+			explorer = {
+				enabled = false,
+			},
 		},
 		keys = {
 			-- Top Pickers
@@ -80,9 +88,8 @@ return {
 				end,
 				desc = "Notification History",
 			},
-			-- using mini-files instead
 			-- {
-			-- 	"<leader>ee",
+			-- 	"<leader>e",
 			-- 	function()
 			-- 		Snacks.explorer()
 			-- 	end,
@@ -570,6 +577,14 @@ return {
 			},
 		},
 		init = function()
+			-- vim.api.nvim_create_autocmd("User", {
+			-- 	pattern = "OilActionsPost",
+			-- 	callback = function(event)
+			-- 		if event.data.actions[1].type == "move" then
+			-- 			Snacks.rename.on_rename_file(event.data.actions[1].src_url, event.data.actions[1].dest_url)
+			-- 		end
+			-- 	end,
+			-- })
 			vim.api.nvim_create_autocmd("User", {
 				pattern = "VeryLazy",
 				callback = function()

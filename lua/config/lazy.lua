@@ -18,38 +18,51 @@ vim.opt.rtp:prepend(lazypath)
 -- Setup lazy.nvim
 require("lazy").setup({
 	spec = {
-		-- config
+		--- essential ---
 		require("config.plugins.treesitter"),
 		require("config.plugins.lspconfig"),
 
+		--- editing utilities ---
+		-- code formatting
 		require("plugins.conform"),
+		-- suggestions
 		require("plugins.blink-cmp"),
 
-		-- orgmode
-		require("plugins.orgmode"),
+		--- preview ---
+		-- markdown
+		require("plugins.markdown"),
+		require("plugins.render-markdown"),
+		require("plugins.mdkite"),
+		-- html and more (can also preview .md, but mdkite is better)
+		require("plugins.live-preview"),
 
-		-- text naavegation
+		--- in-file navegation ---
 		require("plugins.flash"),
 
-		-- file navegation
+		--- inter-file navegation ---
 		require("plugins.oil"),
-		require("plugins.mini-files"),
 		require("plugins.harpoon"),
+		require("plugins.yazi"), -- birds eye view
+		require("plugins.tabby"), -- tabs as they should be
+		-- + snacks picker
 
-		-- Pretty
-		require("plugins.themify"),
+		--- pretty and notifications ---
 		require("plugins.noice"),
+		require("plugins.lualine"),
 		require("plugins.trouble"),
 
-		-- GAMES!!!
+		--- GAMES!!! ---
 		require("plugins.tetris"),
+		require("plugins.killersheep"),
+		require("plugins.gbc"),
 
-		-- Collection
+		--- picker, gh, images, and much more ---
 		require("plugins.snacks"),
+
+		require("plugins.overseer"),
 	},
 	install = {
 		-- Set the colorscheme for the `:Lazy` UI
 		colorscheme = { get_colorscheme("default") },
 	},
-	performance = { rtp = { reset = false } }, -- turn off runtime path reset
 })

@@ -29,23 +29,6 @@ vim.o.scrolloff = 10
 -- Show <tab> and trailing spaces
 vim.o.list = true
 
--- Diagnostic floats
-vim.diagnostic.config({
-	virtual_text = true,
-	signs = true,
-	underline = true,
-	severity_sort = true,
-
-	float = {
-		border = "rounded",
-		source = "if_many",
-		header = "",
-		prefix = " ",
-		focusable = false,
-		style = "minimal",
-	},
-})
-
 -- if performing an operation that would fail due to unsaved changes in the buffer (like `:q`),
 -- instead raise a dialog asking if you wish to save the current file(s) See `:help 'confirm'`
 vim.o.confirm = true
